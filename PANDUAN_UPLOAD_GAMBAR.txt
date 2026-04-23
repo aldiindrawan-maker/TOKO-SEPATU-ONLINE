@@ -1,0 +1,235 @@
+📸 PANDUAN UPLOAD GAMBAR PRODUK SEPATU
+
+═══════════════════════════════════════════════════════════════════════════
+
+ADA 2 CARA UNTUK MEMASUKKAN GAMBAR PRODUK:
+
+1️⃣ CARA PERTAMA: Upload Gambar Custom (RECOMMENDED)
+──────────────────────────────────────────────────
+
+Steps:
+  1. Login ke Admin Panel dengan akun:
+     Email: admin@toko.com
+     Password: admin123
+
+  2. Buka menu: 📊 Dashboard Admin
+
+  3. Klik link "📸 Upload Gambar Produk" (atau akses langsung):
+     http://localhost/penjualan_sepatu/admin/upload_gambar.php
+
+  4. Di halaman Upload:
+     - Pilih Produk dari dropdown (misal: "Nike Air Jordan 1")
+     - Klik "Pilih Gambar" dan upload file JPG/PNG
+     - Klik tombol "📤 Upload Gambar"
+
+  5. Gambar akan tersimpan di folder: /uploads/
+
+  6. Gambar akan otomatis ditampilkan di:
+     - Homepage
+     - Halaman Produk
+     - Halaman Detail Produk
+     - Customer Dashboard (Rekomendasi)
+
+✅ KEUNTUNGAN:
+  ✓ Gambar custom Anda sendiri
+  ✓ Kontrol penuh atas visual produk
+  ✓ Upload langsung dari admin panel
+  ✓ Fallback otomatis ke image mapping jika gagal
+
+───────────────────────────────────────────────────────────────────────────
+
+2️⃣ CARA KEDUA: Automatic Image Mapping (Auto/Default)
+──────────────────────────────────────────────────────
+
+Jika Anda TIDAK upload gambar custom, sistem akan secara otomatis menggunakan:
+
+File: /image-mapping.php
+
+Yang sudah memiliki mapping untuk setiap kategori produk:
+
+  • Basketball Shoes → Gambar profesional basketball
+  • Football/Soccer Shoes → Gambar olahraga
+  • Running Shoes → Gambar running
+  • Casual Shoes → Gambar santai
+  • Premium Shoes → Gambar premium quality
+
+Sistem ini akan:
+  ✓ Otomatis mendeteksi tipe sepatu dari nama produk
+  ✓ Menampilkan gambar yang sesuai
+  ✓ Tidak perlu upload manual
+  ✓ Consistent branding
+
+───────────────────────────────────────────────────────────────────────────
+
+📋 SPESIFIKASI GAMBAR YANG BISA DIUPLOAD:
+
+Format File:
+  ✓ JPG/JPEG
+  ✓ PNG
+  ✓ GIF
+  ✓ WEBP
+
+Ukuran File:
+  • Maksimal: 5MB
+  • Rekomendasi: < 2MB (lebih cepat load)
+
+Dimensi Gambar:
+  • Minimal: 300x300 pixel
+  • Rekomendasi: 500x500 pixel
+  • Ideal: 800x800 pixel atau lebih
+
+Resolusi:
+  • Minimal 72 DPI untuk web
+  • 150 DPI untuk tampilan lebih tajam
+  • 300 DPI untuk kualitas profesional
+
+Background:
+  ✓ Putih solid (paling clean)
+  ✓ Transparan PNG (professional)
+  ✓ Gradient (modern)
+  ✗ Kecil: gambar kurang terlihat
+  ✗ Kompleks: mengganggu produk
+
+───────────────────────────────────────────────────────────────────────────
+
+🎯 WORKFLOW LENGKAP:
+
+1. Admin Login
+   ↓
+2. Buka Upload Gambar Panel
+   ↓
+3. Pilih Produk dari Dropdown
+   ↓
+4. Upload File Gambar
+   ↓
+5. Sistem menyimpan di folder /uploads/
+   ↓
+6. Database terupdate dengan path gambar
+   ↓
+7. Website otomatis menampilkan gambar custom Anda
+   ↓
+8. Jika gambar tidak ada → fallback ke image mapping
+
+───────────────────────────────────────────────────────────────────────────
+
+📱 DIMANA GAMBAR DITAMPILKAN:
+
+✅ Homepage (index.php)
+   - Featured Products Section
+   - Trending Products Section
+
+✅ Halaman Produk (produk.php)
+   - Grid produk dengan gambar
+
+✅ Detail Produk (detail.php)
+   - Gambar besar untuk preview
+
+✅ Customer Dashboard (customer/dashboard.php)
+   - Section Rekomendasi Produk
+
+✅ Admin Dashboard (admin/dashboard.php)
+   - Top Products showcase
+
+───────────────────────────────────────────────────────────────────────────
+
+🔧 FOLDER STRUKTUR:
+
+/penjualan_sepatu/
+├── uploads/                    ← Folder gambar yang diupload
+│   ├── product_1_123456.jpg
+│   ├── product_2_123457.png
+│   └── product_3_123458.jpg
+│
+├── admin/
+│   ├── upload_gambar.php       ← Interface upload gambar
+│   └── dashboard.php
+│
+├── image-mapping.php           ← Auto mapping gambar (fallback)
+├── produk.php
+├── detail.php
+├── index.php
+└── ...
+
+───────────────────────────────────────────────────────────────────────────
+
+✨ CONTOH USAGE:
+
+Skenario 1: Upload Gambar Custom
+  Admin membuka upload_gambar.php
+  → Pilih "Nike Air Jordan 1"
+  → Upload file "jordan_1_official.jpg"
+  → Gambar tersimpan sebagai: uploads/product_1_1234567890.jpg
+  → Otomatis ditampilkan di semua halaman
+
+Skenario 2: Tidak Upload (Automatic Fallback)
+  Produk "Nike Air Jordan 1" tidak ada gambar custom
+  → Sistem menggunakan image-mapping.php
+  → Nama produk dideteksi: "nike air jordan"
+  → Menampilkan gambar basketball profesional
+  → Tampilan tetap bagus dan konsisten
+
+───────────────────────────────────────────────────────────────────────────
+
+⚠️ TROUBLESHOOTING:
+
+Problem: Gambar tidak terupload
+Solusi:
+  1. Cek ukuran file < 5MB
+  2. Cek format file (JPG, PNG, GIF, WEBP)
+  3. Cek folder uploads/ sudah ada izin write
+  4. Cek koneksi database aktif
+
+Problem: Gambar terupload tapi tidak muncul
+Solusi:
+  1. Refresh browser (clear cache)
+  2. Cek path file di database
+  3. Cek file sudah tersimpan di /uploads/
+  4. Cek permission folder
+
+Problem: Gambar kecil/tidak proporsional
+Solusi:
+  1. Upload gambar dengan ukuran lebih besar
+  2. Gunakan format square (400x400, 500x500)
+  3. Hindari background kompleks
+
+───────────────────────────────────────────────────────────────────────────
+
+🎨 TIPS UPLOAD GAMBAR PROFESIONAL:
+
+1. Gunakan Background Putih
+   ✓ Lebih clean dan professional
+   ✓ Fokus ke produk
+
+2. Pastikan Lighting Bagus
+   ✓ Terang merata
+   ✓ Tidak gelap atau silhouette
+
+3. Cropping yang Tepat
+   ✓ Produk di tengah
+   ✓ Margins kecil tapi tidak terpotong
+
+4. Format Square
+   ✓ Lebih fleksibel di berbagai device
+   ✓ Tampil sempurna di grid
+
+5. Resolusi Tinggi
+   ✓ Minimal 500x500px
+   ✓ Akan diperkecil otomatis oleh sistem
+
+───────────────────────────────────────────────────────────────────────────
+
+📞 QUICK LINKS:
+
+Upload Gambar Panel:
+  http://localhost/penjualan_sepatu/admin/upload_gambar.php
+
+Admin Dashboard:
+  http://localhost/penjualan_sepatu/admin/dashboard.php
+
+Login Page:
+  http://localhost/penjualan_sepatu/login.php
+
+Produk Page:
+  http://localhost/penjualan_sepatu/produk.php
+
+───────────────────────────────────────────────────────────────────────────
